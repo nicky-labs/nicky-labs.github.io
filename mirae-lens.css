@@ -1,0 +1,50 @@
+/* Mirae Lens project card — add after project-link.css */
+.lens-project-mark {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(245, 130, 32, .2), transparent 38%),
+    linear-gradient(155deg, #0c2b51 0%, #071d3c 65%, #061832 100%);
+}
+
+.lens-mark {
+  width: min(186px, 88%);
+  height: auto;
+  margin-top: -8px;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .45s cubic-bezier(.2, .75, .25, 1);
+}
+
+.lens-corner { stroke: #f58220; stroke-width: 3.2; }
+.lens-product { stroke: #e8eef8; stroke-width: 2.4; }
+.lens-product-detail { stroke: rgba(232, 238, 248, .55); stroke-width: 1.6; }
+.lens-link { stroke: rgba(245, 130, 32, .75); stroke-width: 1.6; stroke-dasharray: 3 5; }
+.lens-chip { fill: rgba(0, 22, 56, .85); stroke: rgba(245, 130, 32, .6); stroke-width: 1.2; }
+.lens-chip-text { fill: #ffd2ab; stroke: none; font: 500 9px "DM Mono", monospace; letter-spacing: .08em; }
+.lens-chart { stroke: var(--accent); stroke-width: 1.8; }
+
+.lens-scan {
+  fill: #f58220;
+  opacity: .85;
+  filter: drop-shadow(0 0 6px rgba(245, 130, 32, .9));
+  animation: lens-scan 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes lens-scan {
+  from { transform: translateY(0); }
+  to { transform: translateY(96px); }
+}
+
+.lens-project-mark .project-mark-name em { color: #ff9a3d; }
+
+.project-card:hover .lens-mark {
+  transform: translateY(-3px) scale(1.025);
+}
+
+.project-card-lens .project-label { color: #ff9a3d; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lens-scan { animation: none; }
+  .lens-mark { transition: none; }
+}
